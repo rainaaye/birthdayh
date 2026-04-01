@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Vanshu 🤍</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI';
+background:linear-gradient(135deg,#1e1b4b,#3b0764,#be185d);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+h1{font-size:34px;}
+p{font-size:19px;line-height:1.8;}
+
+.btn{
+padding:12px 22px;
+font-size:16px;
+border:none;
+border-radius:25px;
+background:#f9a8d4;
+margin:8px;
+cursor:pointer;
+}
+
+/* IMPORTANT VISIBILITY FIX */
+#lock,#main,#finalPage{
+display:none;
+}
+
+#message{
+margin-top:30px;
+padding:20px;
+background:rgba(255,255,255,0.1);
+border-radius:15px;
+width:85%;
+margin-left:auto;
+margin-right:auto;
+}
+
+/* FINAL PAGE */
+#finalPage{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(135deg,#be185d,#1e1b4b);
+}
+
+/* RUNNING NO BUTTON */
+#noBtn{
+position:absolute;
+}
+
+/* HEARTS */
+.heart{
+position:absolute;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgmusic" loop>
+<source src="tum.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<div id="intro">
+<h1>Do you want to see what Raina has made for you?</h1>
+<button class="btn" onclick="start()">Yes</button>
+<button class="btn" id="noBtn">No</button>
+</div>
+
+<!-- PASSWORD -->
+<div id="lock">
+<h2>enter password 🤍</h2>
+<input type="password" id="pwd">
+<button onclick="checkPwd()">enter</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+<h1>hey vanshiiiiiii 🤍</h1>
+
+<div>
+<button class="btn" onclick="openMsg('miss')">miss me</button>
+<button class="btn" onclick="openMsg('sad')">sad</button>
+<button class="btn" onclick="openMsg('sleep')">can’t sleep</button>
+<button class="btn" onclick="openMsg('overthink')">overthinking</button>
+<button class="btn" onclick="openMsg('happy')">happy</button>
+<button class="btn" onclick="openMsg('alone')">feel alone</button>
+<button class="btn" onclick="openMsg('motivation')">need motivation</button>
+</div>
+
+<p id="message"></p>
+</div>
+
+<!-- FINAL PAGE -->
+<div id="finalPage">
+<h1>just a reminder… 🤍</h1>
+<h1>I LOVE YOU SO SO SO MUCH 💖</h1>
+</div>
+
+<script>
+
+// RUNNING NO BUTTON
+let noBtn=document.getElementById("noBtn");
+noBtn.onmouseover=()=>{
+noBtn.style.top=Math.random()*80+"%";
+noBtn.style.left=Math.random()*80+"%";
+};
+
+// START
+function start(){
+document.getElementById("intro").style.display="none";
+document.getElementById("lock").style.display="block";
+
+// PLAY MUSIC AFTER CLICK
+document.getElementById("bgmusic").play().catch(()=>{});
+}
+
+// PASSWORD
+function checkPwd(){
+if(document.getElementById("pwd").value==="rainaluvsvanshi"){
+document.getElementById("lock").style.display="none";
+document.getElementById("main").style.display="block";
+}else{
+alert("wrong password 😤");
+}
+}
+
+// ONE PER DAY
+let lastOpened=localStorage.getItem("lastOpened");
+let today=new Date().toDateString();
+
+function openMsg(type){
+
+if(lastOpened===today){
+document.getElementById("message").innerText="no cheating vanshu 😤 come tomorrow";
+return;
+}
+
+localStorage.setItem("lastOpened",today);
+
+let messages={
+
+miss:`if you’re opening this, it means you miss me… and I don’t know why but that makes me smile a little. we started in such a random way, just gmail, no numbers, no expectations, and still somehow we stayed. we didn’t have to, but we did. and that says something about what we have. so if you’re missing me right now, don’t let it turn into something heavy. think of it as something real… something that exists even when we’re not talking. and honestly, if you’re missing me, there’s a high chance I’m thinking about you too. so instead of sitting there, just come talk to me. you never needed a reason anyway.`,
+
+sad:`hey… I don’t know what happened, but I can tell something isn’t okay. you don’t have to act strong with me. it’s okay to feel low sometimes, to feel lost, to not understand what’s going on. just don’t forget that this moment will pass. it always does. and you? you’ll get through it like you always have. so take a breath, slow down, and if you feel like talking… I’m here. and even if you don’t, I’m still here.`,
+
+sleep:`you can’t sleep again, right? your mind just keeps running, thinking about everything at once. nights make everything feel louder. just close your eyes for a second and imagine we’re back to those simple gmail days… talking nonsense just to keep the conversation going. that comfort is still there. you don’t have to fight your thoughts so much. let them pass. just breathe slowly… sleep will come. and when you wake up, I’ll still be here.`,
+
+overthink:`you’re overthinking again, aren’t you? creating things in your mind that haven’t even happened. not everything is going to go wrong. not everyone leaves. I’m still here, right? and I didn’t stay by accident. so just pause for a moment and look at what’s actually real. don’t let your thoughts take control of something that’s already okay.`,
+
+happy:`look at you being happy… I don’t even know the reason but I can imagine that smile. you deserve moments like this. don’t overthink them, don’t question them, just live in them. and yeah… don’t forget to tell me what made you smile like this. I want to be part of it too.`,
+
+alone:`you feel alone… but you’re not. I know sometimes it feels like no one understands you, like you’re just stuck with your own thoughts. but I’m here. maybe not physically, but in a way that still matters. I listen, I stay, I don’t disappear. so don’t let your mind convince you that you’re alone when you’re not.`,
+
+motivation:`don’t even think about giving up. you’re just tired, not weak. there’s a difference. take a break if you need, but don’t stop completely. you’ve come too far for that. and if you ever forget your strength… don’t worry, I’ll remind you.`
+};
+
+document.getElementById("message").innerText=messages[type];
+
+// SHOW FINAL PAGE AFTER 8 SEC
+setTimeout(()=>{
+document.getElementById("main").style.display="none";
+document.getElementById("finalPage").style.display="flex";
+},8000);
+}
+
+// HEARTS
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerText="💖";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},400);
+
+</script>
+
+</body>
+</html>
